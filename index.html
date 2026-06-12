@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Master Inglés Mejorado</title>
+<style>
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#2563eb,#7c3aed);padding:20px}
+.card{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:25px;box-shadow:0 15px 35px rgba(0,0,0,.25)}
+.clock{font-size:72px;text-align:center;font-weight:bold;color:#1e40af}
+h1{text-align:center}
+.score{text-align:center;font-size:22px;margin-bottom:15px}
+input{width:100%;padding:15px;font-size:20px;border-radius:10px;border:2px solid #ccc}
+button{padding:10px 16px;margin:5px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+.check{background:#16a34a;color:white}
+.next{background:#2563eb;color:white}
+.hint{background:#f59e0b;color:white}
+.feedback{text-align:center;font-size:22px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🕒 Time Master - Hora en Inglés</h1>
+<div class="score">⭐ Puntos: <span id="score">0</span></div>
+
+<div class="clock" id="clock"></div>
+
+<p style="text-align:center;font-size:22px">
+Write the time in English
+</p>
+
+<input id="answer" placeholder="Example: quarter past three">
+
+<div style="text-align:center;margin-top:15px">
+<button class="check" onclick="check()">✔ Verificar</button>
+<button class="hint" onclick="hint()">💡 Pista</button>
+<button class="next" onclick="newQ()">➡ Siguiente</button>
+</div>
+
+<div id="feedback" class="feedback"></div>
+<div id="hintbox" style="text-align:center;font-size:20px;margin-top:10px"></div>
+
+</div>
+
+<script>
+let score=0;
+let ans='';
+
+function w(n){
+ return ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n];
+}
+
+function numWord(n){
+ const nums={
+  1:'one',2:'two',3:'three',4:'four',5:'five',
+  6:'six',7:'seven',8:'eight',9:'nine',10:'ten',
+  11:'eleven',12:'twelve',13:'thirteen',14:'fourteen',
+  15:'fifteen',16:'sixteen',17:'seventeen',18:'eighteen',
+  19:'nineteen',20:'twenty',21:'twenty-one',22:'twenty-two',
+  23:'twenty-three',24:'twenty-four',25:'twenty-five',
+  26:'twenty-six',27:'twenty-seven',28:'twenty-eight',
+  29:'twenty-nine'
+ };
+ return nums[n];
+}
+
+function build(h,m){
+
+ if(m===0) return w(h)+" o'clock";
+
+ if(m===15) return "quarter past "+w(h);
+
+ if(m===30) return "half past "+w(h);
+
+ if(m===45) return "quarter to "+w(h===12?1:h+1);
+
+ if(m<30)
+   return numWord(m)+" past "+w(h);
+
+ return numWord(60-m)+" to "+w(h===12?1:h+1);
+}
+
+function newQ(){
+ let h=Math.floor(Math.random()*12)+1;
+
+ const options=[0,5,10,15,20,25,30,35,40,45,50,55];
+ let m=options[Math.floor(Math.random()*options.length)];
+
+ document.getElementById('clock').innerText=
+  String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+
+ ans=build(h,m).toLowerCase();
+
+ document.getElementById('answer').value='';
+ document.getElementById('feedback').innerHTML='';
+ document.getElementById('hintbox').innerHTML='';
+}
+
+function check(){
+ let v=document.getElementById('answer').value.toLowerCase().trim();
+
+ if(v===ans){
+   score+=10;
+   document.getElementById('feedback').innerHTML='✅ Correct!';
+   document.getElementById('feedback').style.color='green';
+ }else{
+   document.getElementById('feedback').innerHTML='❌ Correct answer: '+ans;
+   document.getElementById('feedback').style.color='red';
+ }
+
+ document.getElementById('score').innerText=score;
+}
+
+function hint(){
+ document.getElementById('hintbox').innerHTML='💡 Starts with: <b>'+ans.split(' ')[0]+'</b>';
+}
+
+newQ();
+</script>
+</body>
+</html>
